@@ -481,6 +481,149 @@
       kwSearch.addEventListener("input", (e) => renderKeywords(e.target.value));
     })();
   </script>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>누수 관련 검색 키워드 300개</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: #f4f7fa;
+      color: #0f172a;
+      padding: 24px 16px;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #dbe3ee;
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 1.2rem; color: #093256; }
+    .badge {
+      background: #e0f2fe;
+      color: #093256;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .search {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+    .box {
+      max-height: 420px;
+      overflow-y: auto;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px solid #dbe3ee;
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      font-size: 0.78rem;
+      color: #334155;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <section class="wrap" aria-label="누수 관련 키워드 300개">
+    <div class="head">
+      <h1>누수 관련 검색 키워드</h1>
+      <span class="badge" id="kwCount">0개</span>
+    </div>
+    <input type="text" id="kwSearch" class="search" placeholder="키워드 검색 (예: 천장, 계량기, 열화상, 보험, 보일러)" />
+    <div class="box" id="kwBox"></div>
+  </section>
+
+  <script>
+    (function () {
+      const LEAK_KEYWORDS_300 = [
+        // 1. 기본·증상·부위 (1~100)
+        "누수", "누수탐지", "물새는곳", "천장누수", "벽면누수", "바닥누수", "아랫집누수", "윗집누수", "화장실누수", "욕실누수",
+        "베란다누수", "발코니누수", "싱크대누수", "주방누수", "보일러누수", "거실누수", "안방누수", "작은방누수", "현관누수", "다용도실누수",
+        "세탁실누수", "옥상누수", "외벽누수", "창틀누수", "샷시누수", "문틀누수", "몰딩누수", "걸레받이누수", "장판아래물", "마루들뜸",
+        "마루변색", "벽지젖음", "벽지곰팡이", "천장얼룩", "천장물방울", "천장도배변색", "석고보드젖음", "타일줄눈누수", "욕조아래누수", "변기아래누수",
+        "세면대아래누수", "샤워기누수", "수전누수", "수도꼭지누수", "계량기누수", "분배기누수", "온수분배기누수", "난방분배기누수", "싱크대하부장누수", "정수기호스누수",
+        "식기세척기누수", "세탁기호스누수", "드럼세탁기누수", "에어컨배관누수", "에어컨드레인누수", "빗물누수", "장마철누수", "태풍누수", "동파누수", "수도동파",
+        "보일러동파", "배관터짐", "배관균열", "배관핀홀", "미세누수", "간헐적누수", "원인모르는누수", "보이지않는누수", "지하누수", "지하실누수",
+        "기계실누수", "주차장누수", "지하주차장누수", "계단실누수", "복도누수", "공용부누수", "전유부누수", "입상관누수", "횡주관누수", "우수관누수",
+        "오수관누수", "배수관누수", "하수관누수", "급수관누수", "급탕관누수", "환수관누수", "직수관누수", "냉수관누수", "온수관누수", "난방관누수",
+        "소화배관누수", "스프링클러누수", "옥상우레탄누수", "두겁석누수", "파라펫누수", "크랙누수", "균열누수", "틈새누수", "배관이음부누수", "엘보누수",
+
+        // 2. 건물·배관 자재 (101~180)
+        "아파트누수", "아파트누수탐지", "아파트천장누수", "아파트베란다누수", "아파트화장실누수", "아파트보일러누수", "빌라누수", "빌라누수탐지", "빌라옥상누수", "빌라외벽누수",
+        "다세대주택누수", "다가구주택누수", "단독주택누수", "전원주택누수", "상가누수", "상가누수탐지", "상가천장누수", "사무실누수", "오피스텔누수", "원룸누수",
+        "투룸누수", "주상복합누수", "식당누수", "카페누수", "학원누수", "병원누수", "공장누수", "창고누수", "구축아파트누수", "신축아파트누수",
+        "노후주택누수", "리모델링후누수", "인테리어후누수", "동관누수", "동배관누수", "동관부식", "동관핀홀", "PB관누수", "에이콘배관누수", "에이콘누수",
+        "엑셀관누수", "엑셀배관누수", "XL관누수", "PPC관누수", "PVC관누수", "백관누수", "강관누수", "주철관누수", "스텐관누수", "스테인리스배관누수",
+        "메타폴관누수", "PE관누수", "바닥난방누수", "온돌배관누수", "수도관노후", "배관노후교체", "배관전체교체", "수도관교체", "난방관교체", "온수관교체",
+        "분배기교체", "황동분배기", "스텐분배기", "난방분배기교체", "계량기밸브누수", "감압밸브누수", "앵글밸브누수", "볼밸브누수", "체크밸브누수", "안전밸브누수",
+        "에어빼기밸브누수", "퇴수밸브누수", "매립배관누수", "천장매립배관", "벽체매립배관", "바닥매립배관", "티부속누수", "소켓누수", "니플누수", "주름관누수",
+
+        // 3. 탐지 장비·진단 (181~240)
+        "누수탐지방법", "누수탐지장비", "누수탐지기", "청음식누수탐지", "청음식탐지기", "전자청음기", "디지털청음기", "가스식누수탐지", "가스누수탐지", "혼합가스탐지",
+        "질소수소가스", "가스추적탐지", "열화상누수탐지", "열화상카메라", "열화상진단", "열화상촬영", "배관압력테스트", "공기압테스트", "수압테스트", "공압검사",
+        "수압검사", "압력게이지", "배관내시경", "관로내시경", "내시경카메라", "수분측정기", "함수율측정기", "수분계", "관로탐지기", "배관탐지기",
+        "비파괴누수탐지", "비굴착누수탐지", "정밀누수탐지", "미세누수검사", "수도계량기검사", "별침회전확인", "계량기자가점검", "누수자가진단", "누수확인방법", "누수찾는법",
+        "누수원인찾기", "누수진단서", "누수소견서", "누수점검보고서", "탐지보고서", "누수탐지사진", "담수테스트", "물뿌리기테스트", "살수테스트", "샤워테스트",
+        "변기색소테스트", "양변기누수검사", "정심누수확인", "백시멘트점검", "실리콘점검", "코킹점검", "외벽균열점검", "창틀코킹점검", "결로누수구분", "결로진단",
+
+        // 4. 수리·방수·비용 (241~275)
+        "누수수리", "누수공사", "누수보수", "누수복구", "누수탐지비용", "누수탐지가격", "누수탐지견적", "누수수리비용", "누수공사비용", "누수출장비",
+        "보일러누수비용", "천장누수비용", "화장실누수비용", "베란다누수비용", "외벽누수비용", "옥상누수비용", "방수공사비용", "욕실방수비용", "화장실방수", "욕실방수",
+        "베란다방수", "옥상방수", "외벽방수", "창틀방수", "지하방수", "인젝션방수", "우레탄방수", "에폭시방수", "도막방수", "침투방수",
+        "외벽코킹", "창틀코킹", "실리콘시공", "줄눈시공", "유가교체",
+
+        // 5. 보험·분쟁·예방·상담 (276~300)
+        "누수보험", "누수보험청구", "일상생활배상책임보험", "일배책누수", "일배책청구서류", "가족일상생활배상책임", "누수보험처리", "누수보험자기부담금", "손해방지비용", "급배수시설누출손해",
+        "주택화재보험누수", "보험청구견적서", "누수소견서발급", "누수확인서발급", "손해사정사누수", "누수분쟁", "누수합의", "누수책임소재", "세입자누수", "임대인누수",
+        "하자보수누수", "관리사무소누수", "수도요금감면", "상수도누수감면", "누수응급조치"
+      ];
+
+      const box = document.getElementById("kwBox");
+      const countEl = document.getElementById("kwCount");
+      const searchEl = document.getElementById("kwSearch");
+
+      function render(filter = "") {
+        const q = filter.trim().toLowerCase();
+        const list = q
+          ? LEAK_KEYWORDS_300.filter((k) => k.toLowerCase().includes(q))
+          : LEAK_KEYWORDS_300;
+        countEl.textContent = `${list.length}개`;
+        box.innerHTML = list.map((k) => `<span class="chip">${k}</span>`).join("");
+      }
+
+      render();
+      searchEl.addEventListener("input", (e) => render(e.target.value));
+    })();
+  </script>
+</body>
+</html>
+  
 </body>
   <!-- ▼ 여기서부터 <footer> 바로 위에 그대로 붙여넣기 (경기도 시·구·동 키워드 박스) ▼ -->
 <section id="gg-region-zone" aria-label="경기도 시 구 동 안내" style="max-width:1140px;margin:0 auto 14px;padding:14px 18px;background:#ffffff;border:1px solid #dbe3ee;border-radius:14px;box-shadow:0 6px 20px rgba(15,23,42,0.04);">
