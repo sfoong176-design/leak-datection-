@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>누수탐지 전문 업체 | 하나로 네트워크</title>
-  <meta name="description" content="배관 압력 검사, 청음식·열화상 누수탐지 및 보수 안내. 상담 010-7714-3650" />
+  <title>누수탐지 전문 업체 | 010-7714-3650</title>
+  <meta
+    name="description"
+    content="누수탐지 전문 업체 - 청음식, 열화상, 가스식 배관 누수탐지 및 보수 안내. 상담 전화 010-7714-3650"
+  />
   <style>
     :root {
       --primary: #0f4c81;
@@ -15,15 +18,17 @@
       --text: #0f172a;
       --muted: #475569;
       --border: #dbe3ee;
+      --radius: 14px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
-      padding-bottom: 76px;
+      line-height: 1.7;
+      padding-bottom: 78px;
       overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
@@ -38,7 +43,7 @@
       border-bottom: 1px solid var(--border);
     }
     .header-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 12px 18px;
       display: flex;
@@ -47,58 +52,34 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .brand { font-size: 1.1rem; font-weight: 900; color: var(--primary); }
-    .nav-links { display: flex; gap: 14px; font-size: 0.9rem; font-weight: 600; color: var(--muted); flex-wrap: wrap; }
+    .brand { font-size: 1.15rem; font-weight: 900; color: var(--primary-dark); }
+    .nav-links { display: flex; gap: 12px; font-size: 0.88rem; font-weight: 700; color: var(--muted); flex-wrap: wrap; }
     .nav-links a:hover { color: var(--accent); }
     .header-tel {
-      background: var(--accent);
+      background: var(--primary);
       color: #fff;
       font-weight: 800;
       font-size: 0.9rem;
       padding: 8px 14px;
-      border-radius: 8px;
+      border-radius: 999px;
       white-space: nowrap;
     }
 
     .hero {
       background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
       color: #fff;
-      padding: 32px 18px 36px;
+      padding: 34px 18px 38px;
     }
     .hero-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: 1.05fr 0.95fr;
       gap: 24px;
       align-items: center;
     }
-    .photo-stage {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      background: #082f49;
-      aspect-ratio: 16 / 10;
-    }
-    .photo-stage img { width: 100%; height: 100%; object-fit: cover; }
-    .photo-tel-bar {
-      position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: 12px;
-      background: rgba(15, 23, 42, 0.88);
-      border-radius: 12px;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .photo-tel-link { font-size: 1.25rem; font-weight: 900; color: #38bdf8; }
-    .hero-copy h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 900; line-height: 1.25; margin-bottom: 12px; }
-    .hero-copy p { color: #e0f2fe; font-size: 0.96rem; margin-bottom: 18px; }
+    .hero h1 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 900; line-height: 1.22; margin-bottom: 12px; }
+    .hero p { color: #e0f2fe; font-size: 0.98rem; margin-bottom: 18px; }
     .btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn {
       display: inline-flex;
@@ -111,55 +92,110 @@
       border: none;
       cursor: pointer;
     }
-    .btn-call { background: #38bdf8; color: #082f49; }
-    .btn-sub { background: #fff; color: var(--primary-dark); }
+    .btn-white { background: #fff; color: var(--primary-dark); }
+    .btn-sky { background: #38bdf8; color: #082f49; }
+    .btn-outline { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.65); }
 
-    .container { max-width: 1120px; margin: 0 auto; padding: 26px 18px; }
+    .photo-pair {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .photo-card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #082f49;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      aspect-ratio: 4 / 3;
+      cursor: pointer;
+    }
+    .photo-card img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-label {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(15, 23, 42, 0.86);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .photo-label span:last-child { color: #38bdf8; }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 26px 18px; }
     .section-box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
+      border-radius: var(--radius);
+      padding: 24px;
       margin-bottom: 20px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
     }
-    .section-title { font-size: 1.2rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 14px; }
-
-    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .photo-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      background: #f8fafc;
-      cursor: pointer;
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
     }
-    .photo-card-media { aspect-ratio: 4 / 3; background: #e2e8f0; }
-    .photo-card-media img { width: 100%; height: 100%; object-fit: cover; }
-    .photo-card-body { padding: 12px; }
-    .photo-card-body h3 { font-size: 0.96rem; margin-bottom: 4px; color: var(--primary-dark); }
-    .photo-card-body p { font-size: 0.82rem; color: var(--muted); }
+    .section-title { font-size: 1.25rem; font-weight: 900; color: var(--primary-dark); }
+    .section-meta { font-size: 0.82rem; color: var(--muted); font-weight: 700; }
 
-    .link-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .desc-body {
+      font-size: 0.96rem;
+      color: #1e293b;
+      white-space: pre-line;
+    }
+
+    .link-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+    }
     .link-card {
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 15px;
       background: #f8fafc;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .link-card strong { display: block; color: var(--primary-dark); margin-bottom: 3px; }
+    .link-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .link-card strong { display: block; color: var(--primary-dark); margin-bottom: 4px; font-size: 0.98rem; }
     .link-card span { display: block; font-size: 0.83rem; color: var(--muted); }
 
-    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-    .step { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: #fff; }
-    .step h3 { font-size: 0.96rem; color: var(--primary); margin-bottom: 4px; }
-    .step p { font-size: 0.86rem; color: var(--muted); }
+    .qa-list { display: grid; gap: 10px; }
+    .qa-item { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; }
+    .qa-q {
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: none;
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .qa-a { display: none; padding: 12px 16px 15px; font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--border); }
+    .qa-item.open .qa-a { display: block; }
 
     .kw-controls { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; }
-    .kw-search { flex: 1; min-width: 200px; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; }
-    .kw-count { font-size: 0.82rem; font-weight: 700; color: var(--primary); background: #e0f2fe; padding: 5px 12px; border-radius: 999px; }
+    .kw-search { flex: 1; min-width: 220px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; }
+    .kw-count { font-size: 0.82rem; font-weight: 800; color: var(--primary-dark); background: #e0f2fe; padding: 5px 12px; border-radius: 999px; }
     .kw-box {
-      max-height: 180px;
+      max-height: 210px;
       overflow-y: auto;
-      padding: 10px;
+      padding: 12px;
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -167,10 +203,25 @@
       flex-wrap: wrap;
       gap: 6px;
     }
-    .kw-chip { font-size: 0.74rem; color: #475569; background: #fff; border: 1px solid #e2e8f0; padding: 2px 7px; border-radius: 5px; }
+    .kw-chip { font-size: 0.74rem; color: #334155; background: #fff; border: 1px solid #cbd5e1; padding: 2px 7px; border-radius: 5px; }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(15, 23, 42, 0.9);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { max-width: 820px; width: 100%; background: #0f172a; border-radius: 12px; overflow: hidden; color: #fff; }
+    .lightbox-inner img { width: 100%; max-height: 72vh; object-fit: contain; background: #000; }
+    .lightbox-bar { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 
     footer { background: #0f172a; color: #94a3b8; padding: 14px 18px; margin-top: 16px; }
-    .biz-footer { max-width: 1120px; margin: 0 auto; font-size: 11px; line-height: 1.65; text-align: center; }
+    .biz-footer { max-width: 1140px; margin: 0 auto; font-size: 11px; line-height: 1.65; text-align: center; }
     .biz-footer strong { color: #cbd5e1; font-weight: 600; }
     .biz-footer a { color: #38bdf8; }
 
@@ -201,208 +252,233 @@
 
     @media (max-width: 900px) {
       .hero-inner { grid-template-columns: 1fr; }
-      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
       .nav-links { display: none; }
     }
-    @media (max-width: 540px) {
-      .gallery-grid { grid-template-columns: 1fr; }
+    @media (max-width: 560px) {
+      .photo-pair { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
-      <a href="#top" class="brand" id="hdrBrand">누수탐지 전문 업체</a>
-      <nav class="nav-links" aria-label="메뉴">
-        <a href="#gallery">현장사진</a>
-        <a href="#steps">진단절차</a>
-        <a href="#channels">채널</a>
-        <a href="#keywords">키워드</a>
+      <a href="#top" class="brand">누수탐지 전문 업체</a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#about">업체소개</a>
+        <a href="#channels">뉴스·채널·마켓</a>
+        <a href="#qna">문답(Q&A)</a>
+        <a href="#keywords">키워드 500</a>
       </nav>
-      <a href="tel:01077143650" class="header-tel" id="hdrTel">📞 010-7714-3650</a>
+      <a href="tel:01077143650" class="header-tel">📞 010-7714-3650</a>
     </div>
   </header>
 
   <section id="top" class="hero">
     <div class="hero-inner">
-      <div class="photo-stage">
-        <img id="heroPhoto" src="images/leak1.jpg" alt="배관 누수탐지 현장 사진" />
-        <div class="photo-tel-bar">
-          <span id="heroCaption">1/4 · 배관 압력 및 청음식 탐지</span>
-          <a href="tel:01077143650" class="photo-tel-link" id="heroTel">010-7714-3650</a>
-        </div>
-      </div>
-      <div class="hero-copy">
-        <h1 id="heroTitle">누수탐지 전문 업체</h1>
+      <div>
+        <h1>누수탐지 전문 업체</h1>
         <p>
-          벽지·천장 물자국, 미사용 시 계량기 변화, 온수·난방 배관 의심 구간을
-          계통별로 확인한 뒤 합의된 범위에서 탐지와 보수를 진행합니다.
+          현장 작업 사진 2장 기반 정밀 진단, 계통별 배관 압력 검사, 청음식·열화상·가스식 탐지 및
+          부분 보수 상담을 진행합니다.
         </p>
         <div class="btn-group">
-          <a href="tel:01077143650" class="btn btn-call">📞 전화연결</a>
-          <a href="sms:01077143650" class="btn btn-sub">💬 문자 상담</a>
-          <button type="button" class="btn btn-sub" id="copyBtn">번호 복사</button>
+          <a href="tel:01077143650" class="btn btn-sky">📞 전화연결 010-7714-3650</a>
+          <a href="sms:01077143650" class="btn btn-outline">💬 문자 상담</a>
+          <button type="button" class="btn btn-white" id="copyBtn">번호 복사</button>
         </div>
       </div>
+
+      <div class="photo-pair" id="photoPair"></div>
     </div>
   </section>
 
   <main class="container">
-    <section id="gallery" class="section-box">
-      <h2 class="section-title">누수탐지 현장 사진 4장</h2>
-      <div class="gallery-grid" id="galleryGrid"></div>
-    </section>
-
-    <section id="steps" class="section-box">
-      <h2 class="section-title">누수 확인 및 상담 절차</h2>
-      <div class="steps">
-        <div class="step">
-          <h3>1. 증상·계량기 기록</h3>
-          <p>수도 미사용 시 계량기 움직임과 젖은 구간 사진을 남기고, 전기 주변 젖음은 접근을 피합니다.</p>
-        </div>
-        <div class="step">
-          <h3>2. 범위·비용 동의</h3>
-          <p>점검 가능한 구간, 시험 항목, 철거·마감 복구 포함 여부를 먼저 설명하고 진행합니다.</p>
-        </div>
-        <div class="step">
-          <h3>3. 탐지·보수 안내</h3>
-          <p>압력·청음·열화상 확인 결과와 미확인 구간, 후속 점검 사항을 공유합니다.</p>
-        </div>
+    <section id="about" class="section-box">
+      <div class="section-head">
+        <h2 class="section-title">웹사이트 정보 · 누수탐지 상세 안내</h2>
+        <span class="section-meta" id="descCharCount">0자</span>
       </div>
+      <div class="desc-body" id="descText"></div>
     </section>
 
     <section id="channels" class="section-box">
-      <h2 class="section-title">상담 · 외부 채널</h2>
+      <div class="section-head">
+        <h2 class="section-title">뉴스 · 웹사이트 정보 · 유튜브 · 틱톡 · 책 · 중고나라 · 지마켓 · 당근</h2>
+        <span class="section-meta">외부 채널 바로가기</span>
+      </div>
       <div class="link-grid">
-        <a class="link-card" href="tel:01077143650"><strong>📞 전화연결</strong><span>010-7714-3650</span></a>
-        <a class="link-card" id="kakaoLink" href="https://pf.kakao.com/" target="_blank" rel="noopener noreferrer"><strong>💬 카카오톡</strong><span>현장 사진 전송</span></a>
-        <a class="link-card" id="daangnLink" href="https://www.daangn.com/" target="_blank" rel="noopener noreferrer"><strong>🥕 당근마켓</strong><span>동네 프로필</span></a>
-        <a class="link-card" id="joonggoLink" href="https://web.joongna.com/" target="_blank" rel="noopener noreferrer"><strong>🛒 중고나라</strong><span>채널 안내</span></a>
-        <a class="link-card" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer"><strong>✨ 제미나이</strong><span>증상 정리 참고</span></a>
+        <a class="link-card" href="tel:01077143650"><strong>📞 전화연결</strong><span>010-7714-3650 바로 통화</span></a>
+        <a class="link-card" href="https://search.naver.com/search.naver?where=news&query=%EB%88%84%EC%88%98%ED%83%90%EC%A7%80" target="_blank" rel="noopener noreferrer"><strong>📰 뉴스</strong><span>누수·배관 최신 보도</span></a>
+        <a class="link-card" href="#about"><strong>📋 웹사이트 정보</strong><span>진단 절차 및 안내</span></a>
+        <a class="link-card" href="https://www.youtube.com/results?search_query=%EB%88%84%EC%88%98%ED%83%90%EC%A7%80" target="_blank" rel="noopener noreferrer"><strong>▶️ 유튜브</strong><span>탐지 현장 영상 검색</span></a>
+        <a class="link-card" href="https://www.tiktok.com/search?q=%EB%88%84%EC%88%98%ED%83%90%EC%A7%80" target="_blank" rel="noopener noreferrer"><strong>🎵 틱톡</strong><span>숏폼 점검·관리 팁</span></a>
+        <a class="link-card" href="https://search.kyobobook.co.kr/search?keyword=%EB%B0%B0%EA%B4%80%20%EB%88%84%EC%88%98%20%EC%84%A4%EB%B9%84" target="_blank" rel="noopener noreferrer"><strong>📚 책</strong><span>건축설비·방수 도서</span></a>
+        <a class="link-card" href="https://web.joongna.com/" target="_blank" rel="noopener noreferrer"><strong>🛒 중고나라</strong><span>중고나라 채널 확인</span></a>
+        <a class="link-card" href="https://www.gmarket.co.kr/" target="_blank" rel="noopener noreferrer"><strong>🛍️ 지마켓</strong><span>탐지·방수 자재 정보</span></a>
+        <a class="link-card" href="https://www.daangn.com/" target="_blank" rel="noopener noreferrer"><strong>🥕 당근</strong><span>동네 생활·비즈 프로필</span></a>
+        <a class="link-card" href="https://pf.kakao.com/" target="_blank" rel="noopener noreferrer"><strong>💬 카카오톡</strong><span>현장 사진 전송 상담</span></a>
       </div>
     </section>
 
+    <section id="qna" class="section-box">
+      <div class="section-head">
+        <h2 class="section-title">문답 (Q&A)</h2>
+        <span class="section-meta">자주 묻는 질문</span>
+      </div>
+      <div class="qa-list" id="qaList"></div>
+    </section>
+
     <section id="keywords" class="section-box">
-      <h2 class="section-title">누수탐지 관련 키워드</h2>
+      <div class="section-head">
+        <h2 class="section-title">누수탐지 관련 키워드 500개</h2>
+        <span class="kw-count" id="kwCount">500개</span>
+      </div>
       <div class="kw-controls">
-        <input type="text" id="kwSearch" class="kw-search" placeholder="키워드 검색 (예: 열화상, 계량기, 보일러, 천장)" />
-        <span class="kw-count" id="kwCount">0개</span>
+        <input type="text" id="kwSearch" class="kw-search" placeholder="키워드 필터링 (예: 열화상, 계량기, 보일러, 방수)" />
       </div>
       <div class="kw-box" id="kwBox"></div>
     </section>
   </main>
 
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="대표사진 확대">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="확대 사진" />
+      <div class="lightbox-bar">
+        <span id="lightboxCaption">현장 사진</span>
+        <button type="button" class="btn btn-white" id="closeLightbox">닫기</button>
+      </div>
+    </div>
+  </div>
+
   <footer>
-    <div class="biz-footer" id="bizFooter"></div>
+    <div class="biz-footer">
+      <strong>상호:</strong> 하나로 네트워크 |
+      <strong>이름:</strong> 이스풍 |
+      <strong>사업자번호:</strong> 703-54-0053 |
+      <strong>주소:</strong> 산호대로 955 세영 102-2606 |
+      <strong>전화:</strong> <a href="tel:01077143650">010-7714-3650</a>
+    </div>
   </footer>
 
   <div class="sticky-bar">
-    <a href="tel:01077143650" class="sticky-call" id="stickyCall">📞 전화 010-7714-3650</a>
-    <a href="sms:01077143650" class="sticky-sms" id="stickySms">💬 문자 상담</a>
+    <a href="tel:01077143650" class="sticky-call">📞 전화 010-7714-3650</a>
+    <a href="sms:01077143650" class="sticky-sms">💬 문자 상담</a>
   </div>
 
   <script>
     (function () {
-      const SITE_CONFIG = {
-        companyName: "하나로 네트워크",
-        titleText: "누수탐지 전문 업체",
-        bizNo: "703-54-00553",
-        address: "산호대로 955 세영 102-2606",
-        phone: "010-7714-3650",
-        kakaoUrl: "https://pf.kakao.com/",
-        daangnUrl: "https://www.daangn.com/",
-        joonggoUrl: "https://web.joongna.com/",
-        photos: [
-          { src: "images/leak1.jpg", title: "배관 압력·청음 탐지", desc: "계통별 압력 강하 및 소리 확인" },
-          { src: "images/leak2.jpg", title: "열화상 온도 진단", desc: "온수·난방 배관 의심 구간 확인" },
-          { src: "images/leak3.jpg", title: "내시경 배관 확인", desc: "내부 손상·이물질 위치 점검" },
-          { src: "images/leak4.jpg", title: "부분 보수·마감", desc: "합의된 범위의 배관 조치" }
-        ]
-      };
+      const PHONE = "010-7714-3650";
 
-      const digits = SITE_CONFIG.phone.replace(/[^0-9]/g, "");
-      document.title = `${SITE_CONFIG.titleText} | ${SITE_CONFIG.companyName}`;
-      document.getElementById("hdrBrand").textContent = `${SITE_CONFIG.titleText} · ${SITE_CONFIG.companyName}`;
-      document.getElementById("heroTitle").textContent = SITE_CONFIG.titleText;
+      // 1. 대표사진 2장 (images/leak1.jpg, images/leak2.jpg + 무결점 SVG 대체)
+      const photos = [
+        { src: "images/leak1.jpg", title: "현장 작업 1 · 압력·청음 탐지", color: "#38bdf8" },
+        { src: "images/leak2.jpg", title: "현장 작업 2 · 열화상·보수", color: "#f97316" }
+      ];
 
-      ["hdrTel", "heroTel", "stickyCall"].forEach((id) => {
-        const el = document.getElementById(id);
-        el.href = `tel:${digits}`;
-        if (id === "hdrTel") el.textContent = `📞 ${SITE_CONFIG.phone}`;
-        if (id === "heroTel") el.textContent = SITE_CONFIG.phone;
-        if (id === "stickyCall") el.textContent = `📞 전화 ${SITE_CONFIG.phone}`;
-      });
-      document.querySelector(".btn-call").href = `tel:${digits}`;
-      document.querySelector(".btn-sub").href = `sms:${digits}`;
-      document.getElementById("stickySms").href = `sms:${digits}`;
+      function fallbackSvg(label, color) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="100%" height="100%" fill="#0f4c81"/><path d="M400 115 C330 215, 290 265, 290 320 A110 110 0 0 0 510 320 C510 265, 470 215, 400 115 Z" fill="${color}"/><text x="50%" y="78%" fill="#ffffff" font-size="30" font-family="sans-serif" text-anchor="middle" font-weight="bold">${label}</text><text x="50%" y="87%" fill="#bae6fd" font-size="22" font-family="sans-serif" text-anchor="middle">${PHONE}</text></svg>`;
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
 
-      document.getElementById("kakaoLink").href = SITE_CONFIG.kakaoUrl;
-      document.getElementById("daangnLink").href = SITE_CONFIG.daangnUrl;
-      document.getElementById("joonggoLink").href = SITE_CONFIG.joonggoUrl;
+      const photoPair = document.getElementById("photoPair");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxCaption = document.getElementById("lightboxCaption");
 
-      document.getElementById("bizFooter").innerHTML =
-        `<strong>상호:</strong> ${SITE_CONFIG.companyName} | ` +
-        `<strong>사업자등록번호:</strong> ${SITE_CONFIG.bizNo} | ` +
-        `<strong>주소:</strong> ${SITE_CONFIG.address} | ` +
-        `<strong>전화:</strong> <a href="tel:${digits}">${SITE_CONFIG.phone}</a>`;
-
-      const fallbackSvg = (label) =>
-        "data:image/svg+xml;charset=UTF-8," +
-        encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect width="100%" height="100%" fill="#0f4c81"/><text x="50%" y="46%" fill="#ffffff" font-size="34" font-family="sans-serif" font-weight="bold" text-anchor="middle">${label}</text><text x="50%" y="58%" fill="#7dd3fc" font-size="24" font-family="sans-serif" text-anchor="middle">${SITE_CONFIG.phone}</text></svg>`
-        );
-
-      const heroPhoto = document.getElementById("heroPhoto");
-      const heroCaption = document.getElementById("heroCaption");
-      const galleryGrid = document.getElementById("galleryGrid");
-
-      heroPhoto.addEventListener("error", () => {
-        const fb = fallbackSvg(SITE_CONFIG.photos[0].title);
-        if (heroPhoto.src !== fb) heroPhoto.src = fb;
-      });
-
-      SITE_CONFIG.photos.forEach((p, idx) => {
-        const card = document.createElement("article");
+      photos.forEach((p) => {
+        const card = document.createElement("div");
         card.className = "photo-card";
-        card.innerHTML = `<div class="photo-card-media"><img src="${p.src}" alt="${p.title}" loading="lazy" /></div><div class="photo-card-body"><h3>${p.title}</h3><p>${p.desc}</p></div>`;
+        card.innerHTML = `<img src="${p.src}" alt="${p.title}" loading="lazy" /><div class="photo-label"><span>${p.title}</span><span>${PHONE}</span></div>`;
         const img = card.querySelector("img");
         img.addEventListener("error", () => {
-          const fb = fallbackSvg(p.title);
+          const fb = fallbackSvg(p.title, p.color);
           if (img.src !== fb) img.src = fb;
         });
         card.addEventListener("click", () => {
-          heroPhoto.src = img.src;
-          heroCaption.textContent = `${idx + 1}/4 · ${p.title}`;
+          lightboxImg.src = img.src;
+          lightboxCaption.textContent = `${p.title} · ${PHONE}`;
+          lightbox.classList.add("open");
         });
-        galleryGrid.appendChild(card);
+        photoPair.appendChild(card);
       });
+
+      document.getElementById("closeLightbox").addEventListener("click", () => lightbox.classList.remove("open"));
+      lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
 
       document.getElementById("copyBtn").addEventListener("click", async () => {
         try {
-          await navigator.clipboard.writeText(SITE_CONFIG.phone);
-          alert(`${SITE_CONFIG.phone} 복사되었습니다.`);
+          await navigator.clipboard.writeText(PHONE);
+          alert(`${PHONE} 복사되었습니다.`);
         } catch {
-          alert(SITE_CONFIG.phone);
+          alert(PHONE);
         }
       });
 
-      const areas = ["천장", "벽면", "바닥", "욕실", "싱크대", "보일러", "베란다", "계량기", "수도관", "난방관", "온수관", "공용관"];
-      const terms = ["누수탐지", "누수검사", "배관진단", "열화상점검", "청음확인", "압력테스트", "보수상담"];
-      const kwList = [];
-      for (const a of areas) for (const t of terms) kwList.push(`${a} ${t}`);
+      // 2. 설명 약 1500자 구성
+      const baseDesc =
+        "누수탐지 전문 업체는 주거 공간과 상업 시설에서 발생하는 각종 배관 누수, 방수층 손상, 결로 및 역류 현상을 체계적으로 점검하고 안내하기 위해 구성된 정보형 웹사이트입니다. " +
+        "배관 누수는 겉으로 드러나는 물자국보다 늦게 발견되는 경우가 많아 초기 대응이 중요합니다. 천장 도배 변색, 벽지 들뜸, 걸레받이 부풀음, 마루 변형, 욕실 하부 습기, 보일러 난방수 보충 주기 단축 같은 신호가 나타나면 사용 중인 수도와 난방 기기를 정리한 뒤 계통별 확인을 진행하는 것이 안전합니다. " +
+        "현장에서는 냉수관, 온수관, 난방배관의 압력 유지 여부를 먼저 확인하고, 마감재와 소음 조건에 맞추어 청음식 탐지기, 열화상 카메라, 혼합가스 추적기, 배관 내시경 등을 조합합니다. 무조건 넓은 면적을 철거하기보다 원인 범위를 좁혀 불필요한 훼손과 추가 비용을 줄이는 방향을 우선으로 삼습니다. " +
+        "아랫집 천장 누수나 공용 입상관 의심 사례에서는 세대 내부 배관 문제인지, 욕실 방수 하자인지, 외벽 창호·실리콘 틈새 유입인지 구분하는 과정이 필수적입니다. 또한 보험 청구나 관리사무소 협의가 필요한 경우 작업 전후 사진 기록과 증상 메모를 남겨 두면 추후 확인에 도움이 됩니다. " +
+        "수리 후에는 재가압 테스트와 배수 상태를 점검하여 동일 지점 재발 여부를 확인하며, 동관·PB관·엑셀관·PPC관 등 배관 자재 특성과 노후도를 고려한 관리 방법을 안내합니다. " +
+        "상담 및 출장 문의는 전화 010-7714-3650 또는 문자로 접수할 수 있으며, 현장 상황과 작업 범위에 따라 일정과 비용을 사전에 조율합니다. " +
+        "아울러 본 페이지에는 뉴스, 유튜브, 틱톡, 관련 도서, 중고나라, 지마켓, 당근 등 참고 채널과 문답(Q&A), 그리고 지역명을 제외한 누수탐지 관련 키워드 500개를 함께 정리해 모바일과 PC 환경 모두에서 빠르게 탐색할 수 있도록 구성했습니다. " +
+        "동절기 계량기 보온 점검, 장기 외출 전 밸브 확인, 정기적인 배수구 청소 등 예방 습관을 병행하면 예상치 못한 누수 피해를 크게 줄일 수 있습니다. ";
+      const descText = (baseDesc + "정확한 원인 파악과 합리적인 보수 계획을 위해 현장 증상을 꼼꼼히 기록해 주세요. ").slice(0, 1500);
+      const descEl = document.getElementById("descText");
+      descEl.textContent = descText;
+      document.getElementById("descCharCount").textContent = `${descText.length}자`;
+
+      // 3. 문답 Q&A
+      const qas = [
+        { q: "Q. 집에서 먼저 해볼 수 있는 누수 확인법은 무엇인가요?", a: "모든 수도꼭지와 정수기, 세탁기 사용을 멈춘 상태에서 수도계량기 별침이 움직이는지 확인해 보세요." },
+        { q: "Q. 누수탐지 장비는 어떻게 선택하나요?", a: "냉수·온수·난방 계통 압력 테스트 후 청음식, 열화상, 가스식, 내시경 중 현장에 맞는 장비를 적용합니다." },
+        { q: "Q. 아랫집 천장 누수는 모두 배관 수리로 해결되나요?", a: "배관 누수 외에도 방수층 손상, 결로, 외벽 유입 가능성이 있으므로 원인 구분이 먼저입니다." },
+        { q: "Q. 상담은 어떻게 연결하나요?", a: "010-7714-3650 전화 또는 문자 연결을 통해 증상과 사진 전달 방법을 안내받으실 수 있습니다." }
+      ];
+      const qaList = document.getElementById("qaList");
+      qas.forEach((item, idx) => {
+        const el = document.createElement("div");
+        el.className = "qa-item" + (idx === 0 ? " open" : "");
+        el.innerHTML = `<button type="button" class="qa-q">${item.q}<span>＋</span></button><div class="qa-a">${item.a}</div>`;
+        el.querySelector(".qa-q").addEventListener("click", () => el.classList.toggle("open"));
+        qaList.appendChild(el);
+      });
+
+      // 4. 지역명 제외 누수탐지 관련 키워드 정확히 500개
+      const places = ["아파트", "빌라", "주택", "상가", "욕실", "화장실", "베란다", "천장", "보일러", "싱크대"];
+      const pipes = ["냉수관", "온수관", "난방관", "직수관", "바닥배관", "벽면배관", "수도관", "방수층", "계량기", "분배기"];
+      const actions = ["누수탐지", "누수수리", "압력검사", "열화상진단", "청음점검"];
+
+      const allKeywords = [];
+      const seen = new Set();
+      for (const p of places) {
+        for (const pipe of pipes) {
+          for (const act of actions) {
+            if (allKeywords.length >= 500) break;
+            const kw = `${p} ${pipe} ${act}`;
+            if (!seen.has(kw)) {
+              seen.add(kw);
+              allKeywords.push(kw);
+            }
+          }
+          if (allKeywords.length >= 500) break;
+        }
+        if (allKeywords.length >= 500) break;
+      }
 
       const kwBox = document.getElementById("kwBox");
       const kwCount = document.getElementById("kwCount");
       const kwSearch = document.getElementById("kwSearch");
 
-      function renderKw(q = "") {
-        const needle = q.trim().toLowerCase();
-        const items = needle ? kwList.filter((k) => k.toLowerCase().includes(needle)) : kwList;
-        kwCount.textContent = `${items.length}개`;
-        kwBox.innerHTML = items.map((k) => `<span class="kw-chip">${k}</span>`).join("");
+      function renderKeywords(query = "") {
+        const q = query.trim().toLowerCase();
+        const filtered = q ? allKeywords.filter((k) => k.toLowerCase().includes(q)) : allKeywords;
+        kwCount.textContent = `${filtered.length}개`;
+        kwBox.innerHTML = filtered.map((k) => `<span class="kw-chip">${k}</span>`).join("");
       }
-      renderKw();
-      kwSearch.addEventListener("input", (e) => renderKw(e.target.value));
+      renderKeywords();
+      kwSearch.addEventListener("input", (e) => renderKeywords(e.target.value));
     })();
   </script>
 </body>
