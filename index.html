@@ -319,7 +319,170 @@
         <a class="link-card" href="https://pf.kakao.com/" target="_blank" rel="noopener noreferrer"><strong>💬 카카오톡</strong><span>현장 사진 전송 상담</span></a>
       </div>
     </section>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>누수 관련 사진 6장</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: #f4f7fa;
+      color: #0f172a;
+      padding: 24px 16px;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #dbe3ee;
+      border-radius: 14px;
+      padding: 20px;
+    }
+    h1 { font-size: 1.2rem; color: #093256; margin-bottom: 14px; }
+    .leak-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .leak-card {
+      border: 1px solid #dbe3ee;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+    .leak-media { position: relative; aspect-ratio: 4 / 3; background: #0c3b66; }
+    .leak-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .leak-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .leak-body { padding: 12px; }
+    .leak-body h2 { font-size: 0.96rem; color: #093256; margin-bottom: 4px; }
+    .leak-body p { font-size: 0.82rem; color: #475569; }
 
+    .leak-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(15, 23, 42, 0.9);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .leak-modal.open { display: flex; }
+    .leak-modal-box {
+      max-width: 820px;
+      width: 100%;
+      background: #0f172a;
+      border-radius: 12px;
+      overflow: hidden;
+      color: #fff;
+    }
+    .leak-modal-box img { width: 100%; max-height: 72vh; object-fit: contain; background: #000; display: block; }
+    .leak-modal-bar {
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .leak-close {
+      background: #fff;
+      color: #093256;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    @media (max-width: 860px) { .leak-grid-6 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .leak-grid-6 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <section class="wrap" aria-label="누수 관련 사진 6장">
+    <h1>누수 관련 사진 6장</h1>
+    <div class="leak-grid-6" id="leakGrid6"></div>
+  </section>
+
+  <div class="leak-modal" id="leakModal" role="dialog" aria-modal="true" aria-label="누수 사진 확대">
+    <div class="leak-modal-box">
+      <img id="leakModalImg" src="" alt="누수 사진 확대" />
+      <div class="leak-modal-bar">
+        <span id="leakModalText">누수 사진</span>
+        <button type="button" class="leak-close" id="leakClose">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PHONE = "010-7714-3650";
+      const LEAK_PHOTOS_6 = [
+        { src: "images/leak1.jpg", tag: "1/6 · 천장", title: "천장 물자국·변색", desc: "도배 얼룩 및 석고보드 젖음 확인", color: "#38bdf8" },
+        { src: "images/leak2.jpg", tag: "2/6 · 열화상", title: "열화상 온도 분포", desc: "바닥·벽면 온수·난방 구간 점검", color: "#f97316" },
+        { src: "images/leak3.jpg", tag: "3/6 · 압력", title: "배관 공기압·수압 검사", desc: "냉수·온수·난방 계통 압력 측정", color: "#22d3ee" },
+        { src: "images/leak4.jpg", tag: "4/6 · 청음", title: "청음식 미세 탐지", desc: "매립 배관 소리 추적 및 위치 특정", color: "#60a5fa" },
+        { src: "images/leak5.jpg", tag: "5/6 · 욕실", title: "욕실·방수층 확인", desc: "줄눈·유가·벽체 이음부 점검", color: "#34d399" },
+        { src: "images/leak6.jpg", tag: "6/6 · 보수", title: "부분 교체 및 마감", desc: "합의된 범위의 배관 수리 후 복구", color: "#fbbf24" }
+      ];
+
+      const grid = document.getElementById("leakGrid6");
+      const modal = document.getElementById("leakModal");
+      const modalImg = document.getElementById("leakModalImg");
+      const modalText = document.getElementById("leakModalText");
+
+      function fallbackSvg(title, color) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="100%" height="100%" fill="#0c3b66"/><path d="M400 120 C335 215, 295 265, 295 318 A105 105 0 0 0 505 318 C505 265, 465 215, 400 120 Z" fill="${color}"/><text x="50%" y="78%" fill="#ffffff" font-size="30" font-family="sans-serif" font-weight="bold" text-anchor="middle">${title}</text><text x="50%" y="87%" fill="#bae6fd" font-size="22" font-family="sans-serif" text-anchor="middle">${PHONE}</text></svg>`;
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+
+      LEAK_PHOTOS_6.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "leak-card";
+        card.innerHTML = `
+          <div class="leak-media">
+            <img src="${item.src}" alt="${item.title}" loading="lazy" />
+            <span class="leak-badge">${item.tag}</span>
+          </div>
+          <div class="leak-body">
+            <h2>${item.title}</h2>
+            <p>${item.desc}</p>
+          </div>
+        `;
+        const img = card.querySelector("img");
+        img.addEventListener("error", () => {
+          const fb = fallbackSvg(item.title, item.color);
+          if (img.src !== fb) img.src = fb;
+        });
+        card.addEventListener("click", () => {
+          modalImg.src = img.src;
+          modalText.textContent = `${item.title} · ${PHONE}`;
+          modal.classList.add("open");
+        });
+        grid.appendChild(card);
+      });
+
+      document.getElementById("leakClose").addEventListener("click", () => modal.classList.remove("open"));
+      modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+    })();
+  </script>
+</body>
+</html>
+    
     <section id="qna" class="section-box">
       <div class="section-head">
         <h2 class="section-title">문답 (Q&A)</h2>
